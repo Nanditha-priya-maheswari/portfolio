@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warm Welcome</title>
+  <style>
+    :root {
+      --bg-top: #fdf6ec;
+      --bg-bottom: #e8eef5;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --text-main: #1f2937;
+      --text-muted: #5b6678;
+      --accent-1: #6366f1;
+      --accent-2: #0ea5e9;
+      --accent-3: #f59e0b;
+      --border-soft: rgba(255, 255, 255, 0.9);
+      --shadow-soft: 0 20px 50px rgba(31, 41, 55, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(155deg, var(--bg-top), var(--bg-bottom));
+      color: var(--text-main);
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      background: rgba(99, 102, 241, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-hello {
+      background: linear-gradient(135deg, var(--accent-1), #8b5cf6);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-morning {
+      background: linear-gradient(135deg, var(--accent-2), #2dd4bf);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
+    }
+
+    .btn-cheer {
+      background: linear-gradient(135deg, var(--accent-3), #f97316);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+
+    .pop {
+      animation: popIn 0.28s ease;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0.4;
+        transform: scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Greeting Studio</span>
+    <h1 id="greeting">Hello there!</h1>
+    <p id="subtext">Pick a mood below to switch up the welcome message.</p>
+
+    <div class="btn-group">
+      <button class="btn-hello" onclick="setGreeting('Hello there!', 'Glad you stopped by today.')">
+        Say Hello
+      </button>
+      <button class="btn-morning" onclick="setGreeting('Good Morning!', 'Wishing you a calm, bright start.')">
+        Good Morning
+      </button>
+      <button class="btn-cheer" onclick="setGreeting('Have a Great Day!', 'May everything go smoothly for you.')">
+        Cheerful Wish
+      </button>
+    </div>
+  </main>
+
+  <script>
+    function setGreeting(title, subtitle) {
+      const heading = document.getElementById("greeting");
+      const sub = document.getElementById("subtext");
+
+      heading.textContent = title;
+      sub.textContent = subtitle;
+
+      heading.classList.remove("pop");
+      void heading.offsetWidth;
+      heading.classList.add("pop");
+    }
+  </script>
+</body>
+</html>
